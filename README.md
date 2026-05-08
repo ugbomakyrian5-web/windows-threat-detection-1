@@ -68,12 +68,12 @@ The preceding Logon Type 3 event revealed the attacker's real workstation name �
 **Key indicator**: 1,500+ Event ID 4625 failures followed by a single 4624 Logon Type 10 from an external IP — the definitive RDP brute-force signature.
 
 #### 📸 Screenshot 1 — Event ID 4624: Attacker IP `203.205.34.107` Confirms RDP Breach
-<img width="1366" height="728" alt="RDP Breach IP" src="https://github.com/ugbomakyrian5-web/windows-threat-detection-1/blob/main/screenshots/1_rdp_breach_attacker_ip.png" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/a4ed7f67-22a7-469a-9bba-ce280d5bd177" />
 
 *Event ID 4624 — IpAddress: 203.205.34.107 — successful RDP logon to Administrator confirmed*
 
 #### 📸 Screenshot 2 — Event ID 4624: Attacker Workstation `DESKTOP-QNBC4UU` Identified
-<img width="1366" height="728" alt="Attacker Hostname" src="https://github.com/ugbomakyrian5-web/windows-threat-detection-1/blob/main/screenshots/2_rdp_attacker_hostname.png" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/850232f3-312a-4868-b0fc-a39a850087ff" />
 
 *Preceding Logon Type 3 event — WorkstationName: DESKTOP-QNBC4UU — real attacker hostname extracted for IOC enrichment*
 
@@ -96,7 +96,7 @@ THM{misleading_extension}
 **Key insight**: `.COM` files are fully executable on Windows. Combined with a convincing name and hidden extensions, users have no visual indication this is malware — not a website link.
 
 #### 📸 Screenshot 3 — `.COM` Binary Executed — Flag `THM{misleading_extension}` Revealed
-<img width="1366" height="728" alt="COM Binary Phishing" src="https://github.com/ugbomakyrian5-web/windows-threat-detection-1/blob/main/screenshots/3_com_binary_flag.png" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/a5be982e-3c6d-4802-a0d6-90501c133fa2" />
 
 *www.skype.com executed — fake browser loading sequence followed by malware self-identification and flag*
 
@@ -113,7 +113,8 @@ Inspecting the LNK file's Shortcut Properties revealed the Target field containe
 **Key insight**: LNK files can contain any command in the Target field with any icon. Users see a familiar shortcut icon — the malicious command is completely hidden until Properties are inspected.
 
 #### 📸 Screenshot 4 — LNK Target Field: PowerShell Download from `wp16.hqywlqpa.thm:8000`
-<img width="1366" height="728" alt="LNK Phishing Payload" src="https://github.com/ugbomakyrian5-web/windows-threat-detection-1/blob/main/screenshots/4_lnk_powershell_payload.png" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/672c9a4b-2c6d-4dbe-9251-fe79fb382aeb" />
+
 
 *LNK Properties — Target field contains PowerShell download command — URL: http://wp16.hqywlqpa.thm:8000/cgi-bin/f confirmed in Notepad*
 
@@ -135,17 +136,17 @@ Sysmon Event ID 11 confirmed the file was written to `C:\Users\Administrator\Pic
 **Key indicator**: File creation in an unexpected directory (`\Pictures\`) followed immediately by process creation with the same filename — then DNS query to a suspicious `.store` domain from that PID.
 
 #### 📸 Screenshot 5 — Sysmon Event ID 11: `best-cat.jpg.exe` Unarchived to `\Pictures\`
-<img width="1366" height="728" alt="Double Extension Unarchive" src="https://github.com/ugbomakyrian5-web/windows-threat-detection-1/blob/main/screenshots/5_sysmon_double_extension_unarchive.png" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/de2a4270-b1dc-44b4-979a-721dca999721" />
 
 *Sysmon Event ID 11 — Image: Explorer.EXE, TargetFilename: C:\Users\Administrator\Pictures\best-cat.jpg.exe — confirms unarchive location*
 
 #### 📸 Screenshot 6 — Sysmon Event ID 1: `best-cat.jpg.exe` Executed — PID 5484
-<img width="1366" height="728" alt="Malware Execution PID 5484" src="https://github.com/ugbomakyrian5-web/windows-threat-detection-1/blob/main/screenshots/6_sysmon_malware_execution_pid5484.png" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/cbbedfca-1acd-4ddd-bbff-e7c10e72d8e8" />
 
 *Sysmon Event ID 1 — ProcessId: 5484, Image: C:\Users\Administrator\Pictures\best-cat.jpg.exe — malware execution confirmed*
 
 #### 📸 Screenshot 7 — Sysmon Event ID 22: C2 DNS Query to `rjj[.]store` from PID 5484
-<img width="1366" height="728" alt="C2 DNS Query" src="https://github.com/ugbomakyrian5-web/windows-threat-detection-1/blob/main/screenshots/7_sysmon_c2_dns_rjj_store.png" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/763ee4a7-f5c7-4d7d-8324-522053c15119" />
 
 *Sysmon Event ID 22 — ProcessId: 5484, QueryName: rjj.store — C2 callback confirmed seconds after malware execution*
 
@@ -168,17 +169,18 @@ Within the same second (19:34:06 UTC), Sysmon Event ID 11 captured the worm writ
 **Key indicator**: Process execution where Image path begins with a non-C: drive letter — combined with immediate file drops to `\Public\` and writes to additional drive letters — confirms USB worm behaviour.
 
 #### 📸 Screenshot 8 — Sysmon Event ID 1: USB Malware Launched from `E:\`
-<img width="1366" height="728" alt="USB Malware Launch" src="https://github.com/ugbomakyrian5-web/windows-threat-detection-1/blob/main/screenshots/8_sysmon_usb_malware_launch.png" />
+<img width="1366" height="728" alt="image" src="https://github.com/user-attachments/assets/96646824-5c2e-4603-807b-35feec69c0a3" />
+
 
 *Sysmon Event ID 1 — CommandLine: E:\Open Sandisk 4GB USB.exe, CurrentDirectory: E:\ — USB-originated execution confirmed*
 
 #### 📸 Screenshot 9 — Sysmon Event ID 11: `winupdate.exe` Dropped to `C:\Users\Public\Documents\`
-<img width="1366" height="728" alt="Payload Drop winupdate" src="https://github.com/ugbomakyrian5-web/windows-threat-detection-1/blob/main/screenshots/9_sysmon_winupdate_drop.png" />
+<img width="1366" height="733" alt="image" src="https://github.com/user-attachments/assets/5a2ba27b-2559-4b7b-8a6d-21a2900485f1" />
 
 *Sysmon Event ID 11 — Image: E:\Open Sandisk 4GB USB.exe, TargetFilename: C:\Users\Public\Documents\winupdate.exe — payload staged to disk*
 
 #### 📸 Screenshot 10 — Sysmon Event ID 11: Worm Propagates to `F:\` — Second USB Infected
-<img width="1366" height="728" alt="USB Worm Propagation" src="https://github.com/ugbomakyrian5-web/windows-threat-detection-1/blob/main/screenshots/10_sysmon_usb_propagation_f_drive.png" />
+<img width="1366" height="722" alt="image" src="https://github.com/user-attachments/assets/d569bcd0-d678-42d2-bb69-faf924b4f290" />
 
 *Sysmon Event ID 11 — Image: E:\Open Sandisk 4GB USB.exe, TargetFilename: F:\Open Data Traveler 32 GB USB.exe — worm propagation to second USB confirmed*
 
